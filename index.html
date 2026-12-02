@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Adriel — Carta</title>
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Sans), JetBrains Mono (Detalles) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  
+  <!-- Script principal externo -->
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TORMENTA DE GERBERAS ROJAS Y BLANCAS (HYPERFRAMES + GSAP MULTI-LAYER)
+       ========================================================================== -->
+  <div id="gerberas-storm-container" data-composition-id="gerberas-storm" aria-hidden="true">
+    <!-- Capa 1: Fondo (Bokeh sutil, detrás de todo) -->
+    <canvas id="gerberas-bg-canvas" class="gerbera-layer layer-bg" data-track-index="1"></canvas>
+    <!-- Capa 2: Plano Medio (Alrededor de las tarjetas y detrás de los textos) -->
+    <canvas id="gerberas-mid-canvas" class="gerbera-layer layer-mid" data-track-index="2"></canvas>
+    <!-- Capa 3: Primer Plano (Algunas flores desenfocadas y pétalos frente a las viñetas) -->
+    <canvas id="gerberas-fg-canvas" class="gerbera-layer layer-fg" data-track-index="3"></canvas>
+  </div>
+
+  <!-- Barra de progreso de lectura discreta -->
+  <div class="scroll-progress-bar" id="top-progress"></div>
+
+  <!-- ==========================================================================
+       PANTALLA INICIAL (DESBLOQUEO DE AUDIO)
+       ========================================================================== -->
+  <section class="intro-overlay" id="intro-overlay" aria-label="Pantalla de inicio">
+    <div class="intro-card" id="intro-card">
+      <div class="intro-preview-frame">
+        <img src="./imagenes-audio/gif2.gif" alt="Reze sosteniendo una flor blanca" />
+      </div>
+      <h1 class="intro-title">Hola</h1>
+
+      <button type="button" class="unlock-btn" id="start-experience-btn">
+        <span>Leer esto por favor</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTENIDO PRINCIPAL DE LA CARTA
+       ========================================================================== -->
+  <main id="story-main">
+    <div class="story-spine" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-copy">
+        <h2 class="hero-headline hero-anim">
+          Quiero <span class="accent-solid">pedir perdón</span>
+        </h2>
+      </div>
+
+      <div class="manga-panel hero-anim">
+        <div class="manga-img-wrap">
+          <img src="./imagenes-audio/imagen2.jpeg" alt="Reze bajo la lluvia sosteniendo una flor" class="parallax-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1 - APERTURA -->
+    <section class="narrative-section" id="seccion-1">
+      <div class="layout-sec-1">
+        <div class="manga-panel reveal-block">
+          <div class="manga-img-wrap square">
+            <img src="./imagenes-audio/imagen1.jpeg" alt="Denji con una flor blanca" class="parallax-img" />
+          </div>
+        </div>
+
+        <article class="letter-card reveal-block">
+          <h3 class="section-heading">Querer arreglar las cosas</h3>
+          <p class="letter-body">
+            "Hola, soy yo, <strong>Adriel</strong>. Hice esta página para pedir perdón... no sé muy bien de qué o cómo continuar con esto, pero es que <span class="ice-highlight">siento incomodidad al verte</span> y no quiero que eso siga pasando. <strong>Quiero arreglar las cosas.</strong>"
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2 - HONESTIDAD -->
+    <section class="narrative-section" id="seccion-2">
+      <div class="layout-sec-2 reveal-block">
+        <div class="honesty-strip">
+          <div class="solid-accent-bar" aria-hidden="true"></div>
+          <article class="letter-card">
+            <h3 class="section-heading">Hablando con sinceridad</h3>
+            <p class="letter-body">
+              "Me contaron que piensas que te dejé por otra cosa que <strong>nunca pasó</strong>. Debo de aceptar que <span class="ice-highlight">sí me precipité al empezar eso</span> y, sinceramente, no sé por qué inicié eso la verdad."
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3 - TU VALOR Y EL RECUERDO -->
+    <section class="narrative-section" id="seccion-3">
+      <div class="manga-memory-spread reveal-block" id="memory-card">
+        <div class="memory-grid">
+          <div>
+            <h3 class="section-heading">En muchos de mis recuerdos estás tú</h3>
+            <p class="letter-body">
+              "Solo hago esto porque, a pesar de todo eso, pues la verdad <strong>eres una persona que tiene mucho valor tanto en mi pasado como en mi presente</strong>, porque en muchos de mis recuerdos estás tú..."
+            </p>
+
+            <div class="anecdote-callout">
+              <p class="letter-body">
+                "...Como la vez que <span class="ice-highlight">perseguí a los nietos/sobrinos de doña Sandra</span> porque me pegaron un piedrazo cuando estaba contigo, y me da risa que <strong>hasta vinieron a mi casa esa vez jajaja.</strong>"
+              </p>
+            </div>
+          </div>
+
+          <div class="manga-panel">
+            <div class="manga-img-wrap wide">
+              <img src="./imagenes-audio/gif1.gif" alt="Reze y Denji corriendo juntos en el festival" class="parallax-img" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4 - EL MOTIVO DE LA PÁGINA -->
+    <section class="narrative-section" id="seccion-4">
+      <div class="layout-sec-4">
+        <article class="letter-card reveal-block">
+          <h3 class="section-heading">Solo hablar bien, de amigos</h3>
+          <p class="letter-body">
+            "Bueno, saltando tanto rollo, para eso hice esta página, ya que <span class="ice-highlight">estoy bloqueado de donde sea</span>. La verdad quisiera hablar bien esto, <strong>solo eso, de amigos.</strong>"
+          </p>
+        </article>
+
+        <div class="manga-panel reveal-block">
+          <div class="manga-img-wrap wide">
+            <img src="./imagenes-audio/gif2.gif" alt="Reze sosteniendo una flor" class="parallax-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5 - CIERRE Y MENSAJE FINAL -->
+    <section class="finale-section" id="seccion-5">
+      <div class="finale-card reveal-block">
+        <h3 class="section-heading">Poder aclararlo</h3>
+        <p class="letter-body">
+          "Puede que esto no sirva ni nada, pero pues <strong>esta será la última vez que lo intento</strong> y tengo fe de que podamos arreglar esto. Desconozco muchas cosas o cómo interpretaste algunas otras, <span class="ice-highlight">por eso me interesa poder aclararlo.</span>"
+        </p>
+
+        <div class="whatsapp-request-box">
+          <p class="whatsapp-request-text">Desbloquéame de WhatsApp por favor</p>
+        </div>
+
+        <div class="signature-line">
+          — Adriel
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       REPRODUCTOR DE AUDIO HTML5 — "JANE DOE" COMPLETA (03:56)
+       Kenshi Yonezu & Hikaru Utada (Múltiples espejos directos compatibles con file://)
+       ========================================================================== -->
+  <audio
+    id="bg-audio"
+    src="https://archive.org/download/02.-jane-doe/02.%20JANE%20DOE.mp3"
+    preload="auto"
+    loop
+  >
+    <source src="https://archive.org/download/02.-jane-doe/02.%20JANE%20DOE.mp3" type="audio/mpeg" />
+    <source src="https://dn721501.ca.archive.org/0/items/02.-jane-doe/02.%20JANE%20DOE.mp3" type="audio/mpeg" />
+    <source src="https://ia800600.us.archive.org/16/items/02.-jane-doe/02.%20JANE%20DOE.mp3" type="audio/mpeg" />
+    <source src="https://ia600600.us.archive.org/16/items/02.-jane-doe/02.%20JANE%20DOE.mp3" type="audio/mpeg" />
+    <source src="https://archive.org/download/02.-jane-doe/02.%20JANE%20DOE.flac" type="audio/flac" />
+    <source src="./imagenes-audio/irisout.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="audio-player-dock" id="audio-player-dock" role="region" aria-label="Reproductor de música">
+    <div class="player-card" id="player-card">
+      <!-- Botón de Minimizar (-) en la esquina superior derecha -->
+      <button type="button" class="minimize-btn" id="minimize-player-btn" title="Minimizar reproductor" aria-label="Minimizar reproductor">
+        <svg width="12" height="2" viewBox="0 0 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="1" y1="1" x2="11" y2="1"></line>
+        </svg>
+      </button>
+
+      <!-- Imagen de Portada Sobresaliente (Izquierda) -->
+      <div class="player-cover-wrap">
+        <img src="./imagenes-audio/imagen2.jpeg" alt="Portada Reze" />
+      </div>
+
+      <!-- Indicador de Ecualizador + Información de la Pista -->
+      <div class="player-middle">
+        <div class="equalizer" id="equalizer" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+
+        <div class="track-meta">
+          <div class="track-title">JANE DOE</div>
+          <div class="track-artist">KENSHI YONEZU &amp; HIKARU UTADA</div>
+        </div>
+      </div>
+
+      <!-- Controles de Reproducción (Derecha) -->
+      <div class="player-controls">
+        <!-- 1. Botón de Retroceso -10s -->
+        <button type="button" class="ctrl-btn" id="rewind-10-btn" title="Retroceder 10 segundos" aria-label="Retroceder 10 segundos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>-10s</span>
+        </button>
+
+        <!-- 2. Botón Play/Pause con íconos SVG limpios (no emojis) -->
+        <button type="button" class="ctrl-btn play-pause-btn" id="play-pause-btn" title="Reproducir / Pausar" aria-label="Reproducir o pausar">
+          <!-- Ícono SVG Play -->
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <!-- Ícono SVG Pause -->
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="display: none;">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de Progreso Inferior de extremo a extremo -->
+      <div class="player-progress-wrap" id="progress-bar-wrap" title="Adelantar o retrasar canción">
+        <div class="player-progress-track">
+          <div class="player-progress-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cápsula compacta cuando el reproductor está minimizado -->
+  <button type="button" class="minimized-player-pill" id="minimized-pill" aria-label="Abrir reproductor de música">
+    <img src="./imagenes-audio/imagen2.jpeg" alt="Miniatura Reze" class="mini-thumb" />
+    <div class="equalizer" id="mini-equalizer" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <span class="mini-pill-label">JANE DOE</span>
+  </button>
+
+</body>
+</html>
